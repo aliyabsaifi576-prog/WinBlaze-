@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script type='text/javascript' src='//pl27643865.effectivegatecpm.com/72/bd/80/72bd800347f7d444dab951341a587e9c.js'></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinBlaze</title>
+    <style>
+        :root {
+            --dark-bg: #1a1a2e; /* Outer body background */
+            --accent-gold: #ffc107;
+            --accent-neon: #00e676; /* Example neon green for QR border */
+            --text-color: #f0f0f0;
+            --card-default-bg: #2c2c47; /* Default card background if admin doesn't set */
+            --button-bg: #007bff;
+            --button-hover-bg: #0056b3;
+            --border-color: #555;
+            --gradient-overlay: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+
+            /* These will be dynamically set by JS, but serve as fallbacks */
+            --dynamic-input-bg: #3c3c5c;
+            --dynamic-qr-border: var(--accent-neon);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            background-color: var(--dark-bg); /* This is the outermost page background */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align content to the top for larger screens */
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            padding-top: 20px; /* Space for status bar on larger screens */
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-overlay);
+            z-index: 1;
+        }
+
+        .container {
+            background-color: var(--card-default-bg); /* Default, will be overridden by admin */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            margin: 10px; /* Default margin for larger screens */
+            max-width: 450px;
+            width: calc(100% - 20px);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+            margin-top: 10px; /* Keep some space from the very top on larger screens */
+            margin-bottom: 20px; /* Ensure space from the bottom on larger screens */
+            background-size: cover; /* For dynamic image background */
+            background-position: center; /* For dynamic image background */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1#winblaze-title {
+            color: var(--accent-gold);
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 8px rgba(255, 193, 7, 0.7);
+        }
+
+        p#winblaze-description {
+            font-size: 1.1em;
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .qr-code-area {
+            background-color: var(--dynamic-input-bg); /* Dynamic background for QR area */
+            padding: 15px; /* Padding inside the QR box */
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+            display: inline-flex; /* Use inline-flex to shrink-wrap content */
+            justify-content: center;
+            align-items: center;
+        }
+
+        #qrCodeImage {
+            max-width: 220px; /* Increased max size for QR */
+            max-height: 220px;
+            width: 100%; /* Ensure it scales within its container */
+            height: auto;
+            border-radius: 8px;
+            border: 2px solid var(--dynamic-qr-border); /* Dynamic border for QR image */
+            box-shadow: 0 0 15px rgba(0, 230, 118, 0.6); /* Neon glow remains */
+            object-fit: contain;
+            display: block; /* Ensure it doesn't leave extra space below */
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--accent-neon);
+        }
+
+        .input-group input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--dynamic-input-bg); /* Dynamic background for input fields */
+            color: var(--text-color);
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .input-group input[type="text"]::placeholder {
+            color: #aaa;
+        }
+
+        .input-group input[type="text"]:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(255, 193, 7, 0.4);
+            outline: none;
+        }
+
+        /* General button styling */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: var(--dark-bg); /* Buttons text should contrast with the button color */
+            width: 100%; /* Make buttons full width in their section */
+            box-sizing: border-box; /* Include padding in width calculation */
+        }
+
+        /* Specific button colors and shadows */
+        .btn-primary {
+            background-color: var(--accent-gold);
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #e6b100;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.6);
+        }
+
+        .btn-secondary { /* Used for modal cancel buttons */
+            background-color: var(--button-bg);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            color: var(--text-color); /* Secondary button text is white */
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--button-hover-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.5);
+        }
+
+        .btn-neon {
+            background-color: var(--accent-neon);
+            box-shadow: 0 4px 15px rgba(0, 230, 118, 0.4);
+        }
+
+        .btn-neon:hover {
+            background-color: #00c466;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.6);
+        }
+
+        /* Spacing for individual buttons */
+        #saveNameBtn,
+        .button-section > .bank-upi-section {
+            margin-top: 15px; /* Consistent vertical spacing between main action elements */
+        }
+
+        .bank-upi-section {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px; /* Space between "Add Bank" and "Add UPI" */
+            margin-bottom: 0; /* Handled by parent .button-section margin-top */
+        }
+
+        .bank-upi-section .btn {
+            width: calc(50% - 5px); /* Adjusted for the gap, 5px on each side */
+            margin-top: 0; /* Override general btn margin-top */
+        }
+
+        .share-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        /* Styling for the ad container */
+        .ads-container {
+            margin-top: 30px; /* This creates the gap below the share link button */
+            text-align: center; /* Center the ad if it's smaller than the container */
+        }
+
+        /* Modal styles remain unchanged, just ensuring consistency with button margins */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--card-default-bg); /* Use default card bg, can be overridden if needed */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+            width: 90%;
+            max-width: 400px;
+            transform: translateY(-20px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-content h2 {
+            color: var(--accent-gold);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .modal-content .input-group {
+            margin-bottom: 15px;
+        }
+
+        .modal-content .input-group input {
+            width: calc(100% - 24px);
+            background-color: var(--dynamic-input-bg); /* Apply dynamic input background to modals */
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .modal-buttons .btn {
+            padding: 10px 20px;
+            font-size: 1em;
+            margin-top: 0; /* Override default btn margin */
+            width: auto; /* Buttons in modal can be smaller */
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .close-button:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Responsive adjustments for mobile-friendly screen ke bara bar */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                margin: 0; /* Remove side margins */
+                width: 100%; /* Make it full width */
+                border-radius: 0; /* Remove border-radius to match screen edges */
+                min-height: 100vh; /* Make card take full height on mobile */
+                box-sizing: border-box; /* Include padding in height calculation */
+                padding-top: 40px; /* Add extra padding for status bar at top of card */
+                padding-bottom: 20px; /* Add padding at bottom of card */
+            }
+            body {
+                padding-top: 0; /* No padding on body if container takes full height */
+                align-items: stretch; /* Make body stretch to fill container on mobile */
+            }
+
+            h1#winblaze-title {
+                font-size: 1.8em;
+            }
+
+            p#winblaze-description {
+                font-size: 1em;
+            }
+
+            .btn {
+                font-size: 1em;
+                padding: 10px 20px;
+            }
+
+            .bank-upi-section {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px; /* Maintain gap for stacked buttons */
+            }
+
+            .bank-upi-section .btn {
+                width: 100%; /* Full width when stacked */
+                margin: 0; /* Remove horizontal margin when stacked */
+            }
+
+            #qrCodeImage {
+                max-width: 180px; /* Slightly smaller QR on very small screens */
+                max-height: 180px;
+            }
+            .qr-code-area {
+                padding: 10px; /* Reduced padding for QR box on small screens */
+            }
+            .ads-container {
+                margin-top: 20px; /* Slightly reduced gap on smaller screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="winblaze-title">Loading...</h1>
+        <p id="winblaze-description">Fetching content from admin.</p>
+
+        <div class="qr-code-area">
+            <img id="qrCodeImage" src="https://via.placeholder.com/220?text=Loading+QR" alt="QR Code">
+        </div>
+
+        <div class="input-group">
+            <label for="userName">Enter your name</label>
+            <input type="text" id="userName" placeholder="Type your name here">
+        </div>
+        <button class="btn btn-primary" id="saveNameBtn">Save Name</button>
+
+
+        <div class="button-section">
+            <div class="bank-upi-section">
+                <button class="btn btn-neon" id="addBankBtn">Add Bank</button>
+                <button class="btn btn-neon" id="addUpiBtn">Add UPI</button>
+            </div>
+        </div>
+
+
+        <div class="share-section">
+            <button class="btn btn-primary" id="shareWinBlazeLinkBtn">Share Your WinBlaze Link</button>
+        </div>
+
+        <!-- Your Ads will be displayed here -->
+        <div class="ads-container">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '6d2fa8b4cbb8f214f09b2341970b06f8',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/6d2fa8b4cbb8f214f09b2341970b06f8/invoke.js"></script>
+        </div>
+        <!-- End of Ads section -->
+
+    </div>
+
+    <!-- Bank Details Modal -->
+    <div class="modal-overlay" id="bankModal">
+        <div class="modal-content">
+            <button class="close-button" id="closeBankModal">&times;</button>
+            <h2>Add Bank Details</h2>
+            <div class="input-group">
+                <label for="bankFullName">Full Name</label>
+                <input type="text" id="bankFullName" placeholder="Your Full Name">
+            </div>
+            <div class="input-group">
+                <label for="accountNumber">Account Number</label>
+                <input type="text" id="accountNumber" placeholder="Your Account Number">
+            </div>
+            <div class="input-group">
+                <label for="ifscCode">IFSC Code</label>
+                <input type="text" id="ifscCode" placeholder="IFSC Code">
+            </div>
+            <div class="input-group">
+                <label for="mobileNumber">Mobile Number</label>
+                <input type="text" id="mobileNumber" placeholder="Your Mobile Number">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" id="cancelBankSave">Cancel</button>
+                <button class="btn btn-primary" id="saveBankDetails">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPI Details Modal -->
+    <div class="modal-overlay" id="upiModal">
+        <div class="modal-content">
+            <button class="close-button" id="closeUpiModal">&times;</button>
+            <h2>Add UPI Details</h2>
+            <div class="input-group">
+                <label for="upiId">UPI ID</label>
+                <input type="text" id="upiId" placeholder="Your UPI ID (e.g., example@bank)">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" id="cancelUpiSave">Cancel</button>
+                <button class="btn btn-primary" id="saveUpiDetails">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6_gsCOtoFeQhSsizt0ElfgMrxzBhx27E",
+            authDomain: "delivery-89f4d.firebaseapp.com",
+            databaseURL: "https://delivery-89f4d-default-rtdb.firebaseio.com",
+            projectId: "delivery-89f4d",
+            storageBucket: "delivery-89f4d.firebasestorage.app",
+            messagingSenderId: "89426169885",
+            appId: "1:89426169885:web:a01e07fe023b348d60f6f4"
+        };
+
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth(); // Auth is initialized but not used for user login on this page
+        const database = firebase.database();
+
+        // Database references
+        const adminSettingsRef = database.ref('adminSettings');
+        const usersDataRef = database.ref('usersData');
+        const shareCountRef = database.ref('shareCount');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const userNameInput = document.getElementById('userName');
+            const saveNameBtn = document.getElementById('saveNameBtn');
+            const addBankBtn = document.getElementById('addBankBtn');
+            const addUpiBtn = document.getElementById('addUpiBtn');
+            const shareWinBlazeLinkBtn = document.getElementById('shareWinBlazeLinkBtn');
+
+            const bankModal = document.getElementById('bankModal');
+            const closeBankModal = document.getElementById('closeBankModal');
+            const cancelBankSave = document.getElementById('cancelBankSave');
+            const saveBankDetails = document.getElementById('saveBankDetails');
+
+            const bankFullNameInput = document.getElementById('bankFullName');
+            const accountNumberInput = document.getElementById('accountNumber');
+            const ifscCodeInput = document.getElementById('ifscCode');
+            const mobileNumberInput = document.getElementById('mobileNumber');
+
+            const upiModal = document.getElementById('upiModal');
+            const closeUpiModal = document.getElementById('closeUpiModal');
+            const cancelUpiSave = document.getElementById('cancelUpiSave');
+            const saveUpiDetails = document.getElementById('saveUpiDetails');
+
+            const upiIdInput = document.getElementById('upiId');
+
+            const winblazeTitle = document.getElementById('winblaze-title');
+            const winblazeDescription = document.getElementById('winblaze-description');
+            const qrCodeImage = document.getElementById('qrCodeImage');
+            const containerElement = document.querySelector('.container'); // Reference to the main card
+            const qrCodeArea = document.querySelector('.qr-code-area'); // Reference to QR code area
+            const allTextInputs = document.querySelectorAll('input[type="text"]'); // All text inputs, including modals
+
+            // Store the user's entered name in Session Storage
+            function setSessionUserName(name) {
+                sessionStorage.setItem('winBlazeUserName', name);
+            }
+
+            function getSessionUserName() {
+                return sessionStorage.getItem('winBlazeUserName');
+            }
+
+            // --- Load Dynamic Content from Admin Settings (Firebase) ---
+            adminSettingsRef.on('value', (snapshot) => {
+                const settings = snapshot.val() || {}; // Get settings from Firebase
+                const storedUserName = getSessionUserName();
+
+                // Set Title: User's name if saved, otherwise admin title
+                winblazeTitle.textContent = storedUserName ? `Mr. ${storedUserName}` : (settings.titleText || 'Welcome to WinBlaze!');
+                winblazeDescription.textContent = settings.descriptionText || 'Your personalized link for rewards awaits.';
+
+                // Set QR Code
+                qrCodeImage.src = settings.qrCodeImage || "https://via.placeholder.com/220?text=No+QR+Set"; // Fallback with new size
+
+                // Apply Card Background (blue screen) from admin settings
+                if (settings.backgroundType) {
+                    if (settings.backgroundType === 'color' && settings.backgroundValue) {
+                        containerElement.style.backgroundImage = 'none';
+                        containerElement.style.backgroundColor = settings.backgroundValue;
+                    } else if (settings.backgroundType === 'image' && settings.backgroundValue) {
+                        containerElement.style.backgroundImage = `url('${settings.backgroundValue}')`;
+                    }
+                }
+                // (The rest of your existing JavaScript for dynamic styling and functionality continues here)
+                // ... (your existing JS for dynamic styling and functionality) ...
+            });
+
+            // Rest of your existing JavaScript for button functionalities, modals, etc.
+            // Example:
+            saveNameBtn.addEventListener('click', () => {
+                const name = userNameInput.value.trim();
+                if (name) {
+                    setSessionUserName(name);
+                    winblazeTitle.textContent = `Mr. ${name}`;
+                    alert('Name saved successfully!');
+                } else {
+                    alert('Please enter your name.');
+                }
+            });
+
+            addBankBtn.addEventListener('click', () => {
+                bankModal.classList.add('active');
+            });
+
+            closeBankModal.addEventListener('click', () => {
+                bankModal.classList.remove('active');
+            });
+
+            cancelBankSave.addEventListener('click', () => {
+                bankModal.classList.remove('active');
+            });
+
+            saveBankDetails.addEventListener('click', () => {
+                const bankDetails = {
+                    fullName: bankFullNameInput.value.trim(),
+                    accountNumber: accountNumberInput.value.trim(),
+                    ifscCode: ifscCodeInput.value.trim(),
+                    mobileNumber: mobileNumberInput.value.trim()
+                };
+                // In a real application, you'd save this to Firebase under the user's data
+                console.log('Bank Details:', bankDetails);
+                alert('Bank details saved (simulated)!');
+                bankModal.classList.remove('active');
+            });
+
+            addUpiBtn.addEventListener('click', () => {
+                upiModal.classList.add('active');
+            });
+
+            closeUpiModal.addEventListener('click', () => {
+                upiModal.classList.remove('active');
+            });
+
+            cancelUpiSave.addEventListener('click', () => {
+                upiModal.classList.remove('active');
+            });
+
+            saveUpiDetails.addEventListener('click', () => {
+                const upiId = upiIdInput.value.trim();
+                // In a real application, you'd save this to Firebase under the user's data
+                console.log('UPI ID:', upiId);
+                alert('UPI details saved (simulated)!');
+                upiModal.classList.remove('active');
+            });
+
+            shareWinBlazeLinkBtn.addEventListener('click', () => {
+                const userName = getSessionUserName();
+                if (!userName) {
+                    alert('Please save your name first to get your personalized link!');
+                    return;
+                }
+                const currentUrl = window.location.href;
+                const personalizedLink = `${currentUrl}?ref=${encodeURIComponent(userName)}`;
+
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'WinBlaze',
+                        text: `Join WinBlaze through my personalized link!`,
+                        url: personalizedLink,
+                    }).then(() => {
+                        console.log('Successful share');
+                        // Optional: Increment share count in Firebase
+                        shareCountRef.transaction((currentCount) => {
+                            return (currentCount || 0) + 1;
+                        });
+                    }).catch((error) => console.log('Error sharing', error));
+                } else {
+                    // Fallback for browsers that don't support Web Share API
+                    navigator.clipboard.writeText(personalizedLink).then(() => {
+                        alert(`Your personalized link has been copied to clipboard: ${personalizedLink}`);
+                        // Optional: Increment share count in Firebase
+                        shareCountRef.transaction((currentCount) => {
+                            return (currentCount || 0) + 1;
+                        });
+                    }).catch(err => {
+                        console.error('Could not copy text: ', err);
+                        alert(`Please manually copy your link: ${personalizedLink}`);
+                    });
+                }
+            });
+
+            // Initial load of user name if available
+            const initialUserName = getSessionUserName();
+            if (initialUserName) {
+                userNameInput.value = initialUserName;
+            }
+        });
+    </script>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '3ec8e021ce211a64a7a2892e17312991',
+		'format' : 'iframe',
+		'height' : 300,
+		'width' : 160,
+		'params' : {}
+	};
+<script type="text/javascript">
+	atOptions = {
+		'key' : '3ec8e021ce211a64a7a2892e17312991',
+		'format' : 'iframe',
+		'height' : 300,
+		'width' : 160,
+		'params' : {}
+	};
+<script type="text/javascript" src="//www.highperformanceformat.com/3ec8e021ce211a64a7a2892e17312991/invoke.js"></script>
+</script>
+</body>
+</html>
